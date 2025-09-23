@@ -24,13 +24,12 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 5173
-externalPort = 5173
-exposeLocalhost = true
-
-[[ports]]
 localPort = 8080
 externalPort = 80
+
+[[ports]]
+localPort = 35091
+externalPort = 3003
 
 [agent]
 expertMode = true
@@ -45,15 +44,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Next.js Dev Server"
+args = "Smart Find & Replace - Contentstack Explorer"
 
 [[workflows.workflow]]
-name = "Next.js Dev Server"
+name = "Smart Find & Replace - Contentstack Explorer"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd smart_find_and_replace/smartify && npm run dev -- --hostname 0.0.0.0 --port 5000"
+args = "cd explorer && npm run dev -- --hostname 0.0.0.0 --port 5000"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
