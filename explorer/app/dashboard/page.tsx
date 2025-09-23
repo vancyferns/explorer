@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
 import { Search, Home, Settings, HelpCircle, Activity, FileText } from "lucide-react"
-import type { ContentType, Entry } from "@/lib/contentstack"
+import type { ContentType, Entry } from "@/lib/contentstack-client"
 
 export default function DashboardPage() {
   const [contentTypes, setContentTypes] = useState<ContentType[]>([])
@@ -112,7 +112,7 @@ export default function DashboardPage() {
         setStatus(result.error || "Operation failed. Please try again.")
         setStatusType("error")
       }
-    } catch (error) {
+    } catch {
       setStatus("Network error. Please check your connection and try again.")
       setStatusType("error")
     } finally {
@@ -332,7 +332,7 @@ export default function DashboardPage() {
                 <div className="border border-border rounded-lg p-4 bg-muted/20">
                   <h4 className="font-medium mb-2">Smart Link Update (Optional)</h4>
                   <p className="text-sm text-muted-foreground mb-4">
-                    If the 'Find text' is part of a hyperlink, this will also update the link's destination URL.
+                    If the &apos;Find text&apos; is part of a hyperlink, this will also update the link&apos;s destination URL.
                   </p>
 
                   <div className="space-y-2">

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { mockContentTypes } from "@/lib/contentstack"
+import { mockContentTypes } from "@/lib/contentstack-client"
 
 export async function GET() {
   try {
@@ -15,7 +15,7 @@ export async function GET() {
       success: true,
       contentTypes: mockContentTypes,
     })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         success: false,

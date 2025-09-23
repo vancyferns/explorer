@@ -244,7 +244,7 @@ export default function HelpPage() {
               <div>
                 <h3 className="font-semibold mb-2">How many entries can I update at once?</h3>
                 <p className="text-sm text-muted-foreground">
-                  There's no hard limit, but we recommend processing in batches of 100-500 entries for optimal
+                  There&apos;s no hard limit, but we recommend processing in batches of 100-500 entries for optimal
                   performance. Large operations are automatically queued and processed in the background.
                 </p>
               </div>
@@ -274,8 +274,8 @@ export default function HelpPage() {
               <div>
                 <h3 className="font-semibold mb-2">Is my data secure?</h3>
                 <p className="text-sm text-muted-foreground">
-                  Yes. All operations use your Contentstack API credentials directly. We don't store your content or API
-                  keys. All processing happens securely through Contentstack's official APIs.
+                  Yes. All operations use your Contentstack API credentials directly. We don&apos;t store your content or API
+                  keys. All processing happens securely through Contentstack&apos;s official APIs.
                 </p>
               </div>
             </CardContent>
@@ -285,7 +285,7 @@ export default function HelpPage() {
           <Card>
             <CardHeader>
               <CardTitle>Need More Help?</CardTitle>
-              <p className="text-sm text-muted-foreground">Can't find what you're looking for? We're here to help.</p>
+              <p className="text-sm text-muted-foreground">Can&apos;t find what you&apos;re looking for? We&apos;re here to help.</p>
             </CardHeader>
             <CardContent>
               <div className="flex flex-col sm:flex-row gap-4">

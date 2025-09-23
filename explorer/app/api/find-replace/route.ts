@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import type { FindReplaceOperation, OperationResult } from "@/lib/contentstack"
+import type { FindReplaceOperation, OperationResult } from "@/lib/contentstack-client"
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(mockResult)
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         success: false,

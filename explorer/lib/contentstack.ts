@@ -15,7 +15,7 @@ const region = getRegionForString(process.env.NEXT_PUBLIC_CONTENTSTACK_REGION as
 // object with all endpoints for region.
 const endpoints = getContentstackEndpoints(region, true)
 
-export const stack = contentstack.stack({
+export const stack = process.env.NEXT_PUBLIC_CONTENTSTACK_API_KEY ? contentstack.stack({
   // Setting the API key from environment variables
   apiKey: process.env.NEXT_PUBLIC_CONTENTSTACK_API_KEY as string,
 
@@ -45,10 +45,15 @@ export const stack = contentstack.stack({
     // for internal testing purposes at Contentstack we look for a custom host in the env vars, you do not have to do this.
     host: process.env.NEXT_PUBLIC_CONTENTSTACK_PREVIEW_HOST || endpoints && endpoints.preview
   }
-});
+}) : null;
 
 // Initialize live preview functionality
 export function initLivePreview() {
+  if (!stack) {
+    console.warn("Contentstack not configured. Skipping live preview initialization.")
+    return
+  }
+
   ContentstackLivePreview.init({
     ssr: false, // Disabling server-side rendering for live preview
     enable: process.env.NEXT_PUBLIC_CONTENTSTACK_PREVIEW === 'true', // Enabling live preview if specified in environment variables
@@ -71,6 +76,11 @@ export function initLivePreview() {
 }
 // Function to fetch page data based on the URL
 export async function getPage(url: string) {
+  if (!stack) {
+    console.warn("Contentstack not configured. Please add environment variables.")
+    return undefined
+  }
+
   const result = await stack
     .contentType("page") // Specifying the content type as "page"
     .entry() // Accessing the entry

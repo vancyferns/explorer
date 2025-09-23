@@ -44,7 +44,7 @@ export default function HomePage() {
             The complete solution to <span className="text-primary">bulk update content</span>.
           </h1>
           <p className="text-xl text-muted-foreground text-balance mb-8 max-w-3xl mx-auto">
-            Your team's toolkit to stop manual editing and start innovating. Securely find, replace, and update text and
+            Your team&apos;s toolkit to stop manual editing and start innovating. Securely find, replace, and update text and
             links across all your Contentstack entries with intelligent precision.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

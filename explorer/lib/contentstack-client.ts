@@ -161,7 +161,7 @@ class ContentstackClient {
             return newValue
           }
         } else if (typeof value === "object" && value !== null) {
-          const newObj = Array.isArray(value) ? [] : {}
+          const newObj: any = Array.isArray(value) ? [] : {}
           for (const [subKey, subValue] of Object.entries(value)) {
             newObj[subKey] = processField(value, subKey, subValue)
           }
